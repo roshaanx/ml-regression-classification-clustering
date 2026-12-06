@@ -1,0 +1,94 @@
+regression : predict the prices
+classification: Predict Outcome (yes no)
+clustering: group customers into similar groups (no correct answer given)
+
+
+ Data preprocessing and EDA
+   model understand 0 or 1 so yes become 1 or no become 0 .
+   drop the col which are extra
+    missing values are filled with col mean
+
+EDA (Exploratory Data Analysis) means looking at the data with graphs before modelling:
+• Histograms show how the values are spread.
+• Count plots show how many rows fall in each category.
+• Box plots compare a number across groups and show outliers.
+• Scatter plots show the relationship between two columns.
+• Correlation heatmaps show which columns move together.
+
+Regression:
+
+1.  Split the data: 80% for training and 20% for testing.
+2.  Scale the features with StandardScaler, so every column has a similar range (mean 0). The scaler is fitted on the training data only and then applied to the test data. This avoids data leakage, and evaluators like to ask about it.
+
+1.  Linear regression done 3 ways, which shows understanding of the maths:
+    ◦ Gradient descent (from scratch): Start with zero weights, repeatedly calculate the error, and nudge the weights a little in the direction that reduces it. lr is the learning rate (the step size). The costs list records the error going down, and that is what Graph 6 plots.
+    ◦ Closed form (normal equation): A direct maths formula that gives the best weights in one step, with no looping.
+    ◦ Scikit-learn: The ready-made version.
+    All three should give almost the same result.
+
+1.  Lasso and Ridge: These are linear regression with a penalty that stops the weights from becoming too large, which reduces overfitting. Lasso can shrink some weights to exactly zero, so it also removes unimportant features. Ridge only makes the weights smaller.
+
+2.  SVR: Support Vector Regression, which fits a flexible curve (using the RBF kernel) within a margin of tolerance. The target y is also scaled for it, because SVR and neural networks work better that way. Afterwards inverse_transform converts the predictions back to real prices.
+
+3.  Metrics (eval_reg):
+◦ R²: how much of the price variation the model explains. Closer to 1 is better.
+◦ MSE and RMSE: the average squared error, and its square root (RMSE is in the same units as price).
+◦ MAE: the average absolute error.
+
+
+CLASSIFICATION
+1.  Logistic regression from scratch: It is similar to linear regression, but the sigmoid function squeezes the output into a probability between 0 and 1. If the probability is 0.5 or more, it predicts "diabetic".
+
+2.  Scikit-learn models, all trained in one loop:
+    ◦ Logistic Regression: the ready-made version.
+    ◦ SVC: finds the best boundary line between the two classes.
+    ◦ Naive Bayes: uses probability, and assumes the features are independent.
+    ◦ Decision Tree: asks a series of yes/no questions. max_depth=5 limits its size to prevent overfitting.
+    ◦ KNN: looks at the 5 nearest patients and takes a majority vote.
+    ◦ Random Forest: many decision trees voting together.
+
+3.  Metrics (eval_clf):
+    ◦ Accuracy: the percentage of predictions that are correct.
+    ◦ Precision: of those predicted diabetic, how many really are.
+    ◦ Recall: of all the truly diabetic patients, how many the model       caught. This matters most in medical problems, because missing a sick patient is costly.
+    ◦ F1: the balance of precision and recall.
+
+Deep Learning(ANN/MLP):
+
+An MLP is a basic neural network.
+• Regression network: 1 hidden layer with 10 neurons, using the ReLU activation.
+• Classification network: 2 hidden layers (8 and 4 neurons), using the tanh activation.
+• max_iter=2000 gives the network enough training rounds to learn.
+
+CLUSTERING :
+
+This is unsupervised learning, which means there are no labels. The data is scaled first, because clustering depends on distances.
+• K-Means from scratch: Pick 3 random centres, assign every customer to the nearest centre, move each centre to the average of its group, and repeat until nothing changes.
+• K-Means with sklearn plus the elbow method: K from 2 to 9 is tried and the inertia (how tight the clusters are) is plotted. The "elbow" in the graph, where the improvement slows down, is the best K.
+• DBSCAN: Groups points that are densely packed together. It finds the number of clusters by itself and labels outliers as noise (label -1). eps is the neighbourhood radius and min_samples is the minimum number of points needed to form a dense area.
+• Hierarchical clustering: Merges the closest points step by step (the ward method). The dendrogram is the tree diagram of those merges.
+• Silhouette score: Measures cluster quality from -1 to 1. Higher is better. For DBSCAN the noise points are excluded before calculating it.
+
+Additional algorithms:
+
+• Gradient Boosting: Trees are built one after another, and each new tree fixes the mistakes of the previous ones.
+• AdaBoost: Many weak models are trained in turn. Wrongly predicted samples get more weight, so the next model focuses on them. The final answer is a weighted vote.
+
+A histogram is a bar chart that shows how the values of one numeric column are spread out
+
+A count plot is a bar chart that shows how many rows fall into each category of a column
+
+A box plot summarises a column's spread in one small box. It shows the middle value, how the data is spread, and which values are unusually high or low (outliers). It is most useful for comparing groups.
+
+A scatter plot shows the relationship between two numeric columns. Each row of your data becomes one dot, placed by its value on the x-axis and its value on the y-axis.
+
+A correlation heatmap is a colour-coded table that shows how strongly every pair of numeric columns is related. Each cell holds one correlation value, and the colour tells you at a glance whether it is high or low.
+
+Scaling means changing the numbers in each column so they all sit on a similar range, without changing the pattern in the data.
+
+The elbow method is a way to choose the number of clusters (K) for K-Means. You try several values of K, plot how good each one is, and pick the K where the graph bends like an elbow.
+
+DBSCAN is a clustering algorithm that groups together points that are densely packed, and marks points that sit alone in sparse areas as noise (outliers). The name stands for Density-Based Spatial Clustering of Applications with Noise.
+
+A confusion matrix is a small table that shows exactly where a classification model is right and where it is wrong. Accuracy gives you one number, but the confusion matrix shows what kinds of mistakes the model makes.
+
